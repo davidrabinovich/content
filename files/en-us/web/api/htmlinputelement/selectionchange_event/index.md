@@ -35,14 +35,16 @@ A generic {{domxref("Event")}}.
 
 ## Examples
 
-The example below shows how to get the text selected in an {{HTMLElement("input")}} element.
+This example uses the selection offsets to read the selected text in an {{HTMLElement("input")}} element. Move the caret or select part of the text to see the offsets update.
 
 ### HTML
 
 ```html
 <div>
-  Enter and select text here:<br /><input id="my-text" rows="2" cols="20" />
+  <label for="my-text">Select some text:</label>
+  <input id="my-text" type="text" value="The quick brown fox." />
 </div>
+<div>Selected text: <span id="selected-text"></span></div>
 <div>selectionStart: <span id="start"></span></div>
 <div>selectionEnd: <span id="end"></span></div>
 <div>selectionDirection: <span id="direction"></span></div>
@@ -54,8 +56,13 @@ The example below shows how to get the text selected in an {{HTMLElement("input"
 const myInput = document.getElementById("my-text");
 
 myInput.addEventListener("selectionchange", () => {
-  document.getElementById("start").textContent = myInput.selectionStart;
-  document.getElementById("end").textContent = myInput.selectionEnd;
+  const { selectionStart, selectionEnd } = myInput;
+  document.getElementById("selected-text").textContent = myInput.value.slice(
+    selectionStart,
+    selectionEnd,
+  );
+  document.getElementById("start").textContent = selectionStart;
+  document.getElementById("end").textContent = selectionEnd;
   document.getElementById("direction").textContent = myInput.selectionDirection;
 });
 ```
